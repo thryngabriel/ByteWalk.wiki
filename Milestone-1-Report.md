@@ -11,12 +11,12 @@ The first challenge to moving ByteWalk to CI is that conventions for Django proj
 
 ## Team work log 
 (describe a log book of all work that team members performed on this project, including times and tasks performed.)
-27 January: Group meeting (2h), Eric, Kathryn, & Taimur
-15 February: Searching for an open source project (2h), Kathryn
-16 February: Searching for a project (2h), Kathryn
-17 February: Searching for a project (1h), Eric, Kathryn
-19 February: Deciding on a project (30m), Eric, Kathryn, & Taimur
-19 February: Fork project and set up project board (20m), Kathryn
-19 February: Learning Django basics (2h), Kathryn
-22 February: Group meeting (2h)
-22 February: Trying to get the project to build
+* 27 January: Group meeting (2h), Eric, Kathryn, & Taimur
+* 15 February: Searching for an open source project (2h), Kathryn
+* 16 February: Searching for a project (2h), Kathryn
+* 17 February: Searching for a project (1h), Eric, Kathryn
+* 19 February: Deciding on a project (30m), Eric, Kathryn, & Taimur
+* 19 February: Fork project and set up project board (20m), Kathryn
+* 19 February: Learning Django basics (2h), Kathryn
+* 22 February: Group meeting (2h)
+* 22 February: Trying to get the project to build
