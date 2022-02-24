@@ -4,7 +4,13 @@ The chosen project is called ByteWalk, and it is a photo-sharing web application
 ## Migration to CI 
 (describe which changes you had to make to move it to GitHub CI, which challenges did you encounter and how did you save these challenges.)
 Explain the CI workflows you have set up.
-The first challenge to moving ByteWalk to CI is that conventions for Django project dependencies have changed from a requirements.txt file to using 
+
+The first challenge to moving ByteWalk to CI is that conventions for Django project dependencies have changed from a requirements.txt file to using a Pipfile. Without changing these conventions, group members had difficulties importing the dependencies needed to run the project as-is. So, the first PR merged to the develop branch of the project fixes those issues by converting the requirements.txt file to a Pipfile and Pipfile.lock.
+
+Our first workflow
+
+Our second workflow
+
 
 ## CI Change Scenario 
 (describe a sample scenario with screen shots that shows the CI workflows at work)
@@ -18,5 +24,8 @@ The first challenge to moving ByteWalk to CI is that conventions for Django proj
 * 19 February: Deciding on a project (30m), Eric, Kathryn, & Taimur
 * 19 February: Fork project and set up project board (20m), Kathryn
 * 19 February: Learning Django basics (2h), Kathryn
-* 22 February: Group meeting (2h)
-* 22 February: Trying to get the project to build
+* 22 February: Group meeting (2h), Eric, Kathryn, & Taimur
+* 22 February: Trying to get the project to build, with modifications using get-project-running branch (3h), Eric, Kathryn, & Taimur
+* 24 February: Merge get-project-running branch to develop, Eric & Kathryn
+* 24 February: Start milestone report (40m), Kathryn
+* 24 February: New branch for CI workflows
