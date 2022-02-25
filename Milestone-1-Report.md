@@ -7,7 +7,7 @@ Explain the CI workflows you have set up.
 
 The first challenge to moving ByteWalk to CI is that conventions for Django project dependencies have changed from a requirements.txt file to using a Pipfile. Without changing these conventions, group members had difficulties importing the dependencies needed to run the project as-is. So, the first PR merged to the develop branch of the project fixes those issues by converting the requirements.txt file to a Pipfile and Pipfile.lock.
 
-*Run Commands:*
+# *Run Commands:*
 
   1.`pip install pipenv`
  
