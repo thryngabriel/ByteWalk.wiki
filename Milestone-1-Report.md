@@ -21,13 +21,14 @@ The first challenge to moving ByteWalk to CI is that conventions for Django proj
  
   5.`python manage.py runserver`
 
-Our first workflow
+The first workflow builds the project and executes tests.
 
-Our second workflow
+The second and third workflows are for project management. "Auto request reviews" imports a Github Community Action to automatically request reviews from the rest of the contributors when one contributor creates or reopens a pull request. "Auto merge workflow" merges pull requests that have received two approvals.
 
 
 ## CI Change Scenario 
 (describe a sample scenario with screen shots that shows the CI workflows at work)
+
 
 ## Team work log 
 (describe a log book of all work that team members performed on this project, including times and tasks performed.)
