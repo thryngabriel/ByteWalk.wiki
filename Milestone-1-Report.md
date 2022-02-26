@@ -13,20 +13,6 @@ The second challenge was to verify that the project, in its current state, works
 
 The build-and-test workflow further describes the process of converting the build process to CI.
 
-
-#### *Run Commands:*
------------------------------------
-
-  1.`pip install pipenv`
- 
-  2.`python -m pipenv install`
- 
-  3.`python -m pipenv shell`
- 
-  4.`python manage.py migrate`
- 
-  5.`python manage.py runserver`
-
 ### Workflows
 
 The first workflow builds the project and executes tests. Using a matrix build, the workflow builds the project and runs tests using python versions 3.7 through 3.10. For it to work, we needed to conditionally disable a django-heroku import based on environment variables. Since Github CI uses sqlite for testing, and Heroku only uses PostgreSQL, there was a "schema error" due to conflicts between the two SQL types. Heroku is a deployment platform not needed for this milestone, so for the sake of GitHub Actions we found it safe to avoid running the Heroku code since we are not currently deploying to Heroku.
