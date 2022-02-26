@@ -33,7 +33,7 @@ Example of requesting reviews without the workflow.
 Example of the github bot requesting reviews using the new workflow.
 
 ## Team work log 
-|*Date*|*Description*|*Contributors*|*Duration*|
+|**Date**|**Description**|**Contributors**|**Duration**|
 |:-------:|:----:|:----:|:-----:|
 |27-01-2022|Group meeting|Eric, Kathryn, & Taimur|2h|
 |15-02-2022|Searching for an open source project|Kathryn|2h|
