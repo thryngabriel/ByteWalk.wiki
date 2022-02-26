@@ -68,3 +68,4 @@ _Example of the github bot requesting reviews using the new workflow._
 |25-02-2022|Automatic review request workflow|Kathryn|1h|
 |25-02-2022|Format Log Table in Milestone 1 Report|Taimur|1h|
 |25-02-2022|Finish Milestone 1 Report|Kathryn|2h|
+|25-02-2022|Last Additions to workflow 1 section of report|Eric|45m|
