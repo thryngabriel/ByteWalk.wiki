@@ -37,15 +37,16 @@ Example of the github bot requesting reviews using the new workflow.
 |Date |Description|Contributors|Duration|
 |:-------:|:----:|:----:|:-----:|
 |27-01-2022|Group meeting|Eric, Kathryn, & Taimur|2h|
-* 27 January: Group meeting (2h), Eric, Kathryn, & Taimur
-* 15 February: Searching for an open source project (2h), Kathryn
-* 16 February: Searching for a project (2h), Kathryn
-* 17 February: Searching for a project (1h), Eric, Kathryn
-* 19 February: Deciding on a project (30m), Eric, Kathryn, & Taimur
-* 19 February: Fork project and set up project board (20m), Kathryn
-* 19 February: Learning Django basics (2h), Kathryn
-* 22 February: Group meeting (2h), Eric, Kathryn, & Taimur
-* 22 February: Trying to get the project to build, with modifications using get-project-running branch (3h), Eric, Kathryn, & Taimur
-* 24 February: Merge get-project-running branch to develop, Eric & Kathryn
-* 24 February: Start milestone report (40m), Kathryn
-* 24 February: New branch for CI workflows
+|15-02-2022|Searching for an open source project|Kathryn|2h|
+|16-02-2022|Searching for a project|Kathryn|2h|
+|16-02-2022|Searching for a project|Taimur|30m|
+|17-02-2022|Searching for a project|Eric, Kathryn|1h|
+|19-02-2022|Deciding on a project|Eric, Kathryn, & Taimur|30m|
+|19-02-2022|Fork project and set up project board|Kathryn|20m|
+|19-02-2022|Learning Django basics|Kathryn|2h|
+|22-02-2022|Group meeting|Eric, Kathryn, & Taimur|2h|
+|22-02-2022|Trying to get the project to build, with modifications using get-project-running branch|Eric, Kathryn, & Taimur|3h|
+|24-02-2022|Merge get-project-running branch to develop|Eric & Kathryn|2h|
+|24-02-2022|Start Milestone 1 report|Kathryn|40m|
+|24-02-2022|New branch for CI workflows|Eric, Kathryn|2h|
+|25-02-2022|Editing Milestone 1 Report|Kathryn, Taimur|1h|
