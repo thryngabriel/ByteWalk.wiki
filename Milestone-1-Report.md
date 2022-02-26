@@ -17,20 +17,29 @@ The first workflow builds the project and executes tests. Using a matrix build, 
 
 The second workflow is for project management. "Auto request reviews" imports a Github Community Action to automatically request reviews from the rest of the contributors when one contributor creates or reopens a pull request. This workflow uses a community action called "Auto Request Review". In addition to being called from the .yml file inside the .github/workflows/ directory describing the workflow, the action requires a configuration .yml file inside .github/ directory (but outside the /workflows/ directory) to specify which GitHub users, or groups of users, should have their reviews requested. In the configuration file used in this project, we also enabled the workflow to run for draft pull requests, and disabled the workflow for pull requests containing the keyword "NOREVIEW" in the title. These features are available to the GitHub Action via an "options" section in the configuration file.
 
-We also tried to create a third workflow, also for project management, to automatically merge pull requests after they have received enough reviews.
+We also tried to create a third workflow, also for project management, to automatically merge pull requests after they have received enough reviews. As of the milestone deadline, this workflow is a work in progress.
 
 ## CI Change Scenario 
 A common development scenario involves a contributor pushing changes to a feature branch and then making a pull request from the feature branch into the develop branch. Any changes made should build correctly and pass the testing suite. Building and testing are automated by the django.yml workflow.
 
-<picture of it here>
+***
+[[images/matrix_build.png]]
+
+_Example of the build and test workflow after a correct run_
+***
 
 When the automated builds and testing passes, it is still important for a human to review the changes. The another workflow, request_pr_approval.yml, that requests the other project contributors to add their review to a pull request.
 
+***
 [[images/pr_manual_request_review.png]]
-Example of requesting reviews without the workflow.
 
+_Example of requesting reviews without the workflow._
+
+***
 [[images/pr_workflow_request_review.png]]
-Example of the github bot requesting reviews using the new workflow.
+
+_Example of the github bot requesting reviews using the new workflow._
+***
 
 ## Team work log 
 |**Date**|**Description**|**Contributors**|**Duration**|
@@ -47,5 +56,9 @@ Example of the github bot requesting reviews using the new workflow.
 |22-02-2022|Trying to get the project to build, with modifications using get-project-running branch|Eric, Kathryn, & Taimur|3h|
 |24-02-2022|Merge get-project-running branch to develop|Eric & Kathryn|2h|
 |24-02-2022|Start Milestone 1 report|Kathryn|40m|
-|24-02-2022|New branch for CI workflows|Eric, Kathryn|2h|
-|25-02-2022|Editing Milestone 1 Report|Kathryn, Taimur|1h|
+|24-02-2022|New branch for first CI workflow|Eric, Kathryn|2h|
+|25-02-2022|Finish build and test script workflow|Eric|2h|
+|25-02-2022|Help with build and test script workflow|Kathryn|20m|
+|25-02-2022|Automatic review request workflow|Kathryn|1h|
+|25-02-2022|Format Log Table in Milestone 1 Report|Taimur|1h|
+|25-02-2022|Finish Milestone 1 Report|Kathryn|2h|
