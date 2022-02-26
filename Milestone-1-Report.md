@@ -34,6 +34,9 @@ Example of the github bot requesting reviews using the new workflow.
 
 ## Team work log 
 (describe a log book of all work that team members performed on this project, including times and tasks performed.)
+|Date |Description|Contributors|Duration|
+|:-------:|:----:|:----:|:-----:|
+|27-01-2022|Group meeting|Eric, Kathryn, & Taimur|2h|
 * 27 January: Group meeting (2h), Eric, Kathryn, & Taimur
 * 15 February: Searching for an open source project (2h), Kathryn
 * 16 February: Searching for a project (2h), Kathryn
