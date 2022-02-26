@@ -27,6 +27,8 @@ We also tried to create a third workflow, also for project management, to automa
 ### Workflow 1: Build and test
 
 ### Workflow 2: Automatically request PR review
+![image](https://user-images.githubusercontent.com/55566505/155824757-8ec76753-13bb-4765-81f8-79c3b83c5676.png)
+
 
 
 
