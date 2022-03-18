@@ -5,7 +5,8 @@ The chosen project is called ByteWalk, and it is a photo-sharing web application
 Code smells: describe the identified code smells and how you identified them
 (List all Code Smells with short description )
 ### Long Method - users_list()
-Normally methods are long because, over time, more and more code gets added. This was not the case with this function, it was long because it was poorly designed to use loops to filter database results and even had a redundant loop. This is not only a bad practice, but also is much slower than filtering using the database and was very hard to read. This is what we were working with before:
+[Link to Issue](https://github.com/kgabriel113/ByteWalk/issue/18)<br/>
+Normally methods are long because, over time, more and more code gets added. This was not the case with this function, it was long because it was poorly designed to use loops to filter database results and even had a redundant loop. This is not only a bad practice, but also is much slower than filtering using the database and was very hard to read. I identified this code smell by reading through the code of the project and notice this function being much longer than the others in the same file, I did not use any code smell detection tools. This is what we were working with before:
 ```
 @login_required
 def users_list(request):
@@ -49,7 +50,21 @@ def users_list(request):
     }
     return render(request, "users/users_list.html", context)
 ```
-Note: comments were added to this code by me for both my and your understanding. <br/>To refactor this I used a mixture of Django QuerySet and Raw SQL to query the database. Ideally, I would've just used Django QuerySet, but I found it very difficult to do multiple joins in a single query to retrieve friends of friends (Many to Many to Many) in Django QuerySet so I used Raw SQL to accomplish this query. After the refactor, tests were confirmed to pass locally and through the configured testing workflow for the last milestone. The method now looks like this: 
+Note: comments were added to this code by me for both my and your understanding. <br/>
+## Testing code
+
+ByteWalk originally had no tests. For the previous milestone we created a basic test to verify that registration works. For this milestone we needed to test each endpoint that the refactored code modified. 
+
+### Test - users_list()
+For this endpoint, a test was created that creates 100 users, gives each of them 5 friends and then executes the endpoint. This test was confirmed to pass before and after the refactor. 
+
+## Refactoring
+Refactoring (include a subsection for each code smell)
+### Refactor user_list()
+[Link to PR](https://github.com/kgabriel113/ByteWalk/pull/20) <br/>
+I wanted to refactor this function to make it shorter and remove some of the for loops involved in the function. When I read and understood what it was doing, my plan shifted to use the database to query the data instead of using python loops. Django provides the QuerySet class to help with querying the database, this is ideally what should be used in this case.
+
+I ended up using a mixture of Django QuerySet and Raw SQL to query the database. Ideally, I would've just used Django QuerySet, but I found it very difficult to do multiple joins in a single query to retrieve friends of friends (Many to Many to Many relationship) in Django QuerySet so I used Raw SQL to accomplish part of this query. After the refactor, tests were confirmed to pass locally and through the configured testing workflow for the last milestone. The method now looks like this: 
 ```
 @login_required
 def users_list(request):
@@ -63,17 +78,18 @@ def users_list(request):
 	}
 	return render(request, "users/users_list.html", context)
 ```
+which uses this model method that I created: 
+```
+def friendsOfFriends(self):
+	# SQL query to get all friends of friends of a user. 
+	# Ideally I would do this with a django query set but I am not sure how to do it.
+	return Profile.objects.filter(id__in=RawSQL("\
+			SELECT f2.to_profile_id FROM users_profile_friends as f1 \
+			LEFT JOIN users_profile_friends as f2 ON f1.to_profile_id = f2.from_profile_id \
+			WHERE f1.from_profile_id = %s \
+		", (self.id,)))
+```
 
-
-## Testing code
-
-ByteWalk originally had no tests. For the previous milestone we created a basic test to verify that registration works. For this milestone we needed to test each endpoint that the refactored code modified. 
-
-### Test - users_list()
-For this endpoint, a test was created that creates 100 users, gives each of them 5 friends and then executes the endpoint. This test was confirmed to pass before and after the refactor. 
-
-## Refactoring
-Refactoring (include a subsection for each code smell)
 
 ### Refactoring 1: describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result.  Demonstrate that the refactoring has not broken the software (run the unit tests)
 ### Refactoring 2: …
