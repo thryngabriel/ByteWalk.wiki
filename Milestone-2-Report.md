@@ -4,7 +4,7 @@ The chosen project is called ByteWalk, and it is a photo-sharing web application
 ## Code Smells
 Code smells: describe the identified code smells and how you identified them
 (List all Code Smells with short description )
-#### Long Method - users_list()
+### Long Method - users_list()
 Normally methods are long because, over time, more and more code gets added. This was not the case with this function, it was long because it was poorly designed to use loops to filter database results and even had a redundant loop. This is not only a bad practice, but also is much slower than filtering using the database and was very hard to read. This is what we were working with before:
 ```
 @login_required
