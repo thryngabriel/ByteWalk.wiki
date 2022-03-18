@@ -4,6 +4,65 @@ The chosen project is called ByteWalk, and it is a photo-sharing web application
 ## Code Smells
 Code smells: describe the identified code smells and how you identified them
 (List all Code Smells with short description )
+#### Long Method - users_list()
+Normally methods are long because, over time, more and more code gets added. This was not the case with this function, it was long because it was poorly designed to use loops to filter database results and even had a redundant loop. This is not only a bad practice, but also is much slower than filtering using the database and was very hard to read. This is what we were working with before:
+```
+@login_required
+def users_list(request):
+    users = Profile.objects.exclude(user=request.user)
+    sent_friend_requests = FriendRequest.objects.filter(from_user=request.user)
+    my_friends = request.user.profile.friends.all()
+    sent_to = []
+    friends = []
+	#  friends of my friends
+    for user in my_friends:
+        friend = user.friends.all()
+        for f in friend:
+            if f in friends:
+                friend = friend.exclude(user=f.user)
+        friends += friend
+	# remove the mutual friends 
+    for i in my_friends:
+        if i in friends:
+            friends.remove(i)
+	# remove myself if I'm in the list
+    if request.user.profile in friends:
+        friends.remove(request.user.profile)
+	# gets a random group of at most 10 users
+    random_list = random.sample(list(users), min(len(list(users)), 10))
+	# removes them if they are already friends
+    for r in random_list:
+        if r in friends:
+            random_list.remove(r)
+    friends += random_list
+
+	# go through each one of my friends and remove them if they somehow got put in there even though we already checked
+    for i in my_friends:
+        if i in friends:
+            friends.remove(i)
+	# now get the list of sent friend requests
+    for se in sent_friend_requests:
+        sent_to.append(se.to_user)
+    context = {
+        'users': friends,
+        'sent': sent_to
+    }
+    return render(request, "users/users_list.html", context)
+```
+Note: comments were added to this code by me for both my and your understanding. <br/>To refactor this I used a mixture of Django QuerySet and Raw SQL to query the database. Ideally, I would've just used Django QuerySet, but I found it very difficult to do multiple joins in a single query to retrieve friends of friends (Many to Many to Many) in Django QuerySet so I used Raw SQL to accomplish this query. After the refactor, tests were confirmed to pass locally and through the configured testing workflow for the last milestone. The method now looks like this: 
+```
+@login_required
+def users_list(request):
+	
+	friendsOfFriends = request.user.profile.friendsOfFriends()
+	randomUsers = Profile.objects.exclude(user=request.user).exclude(id__in=friendsOfFriends.values("id")).order_by('?')[:10]
+	users = list(friendsOfFriends) + list(randomUsers)
+	context = {
+		'users': users,
+		'sent': FriendRequest.objects.filter(from_user=request.user).exclude(to_user__in=request.user.profile.friends.values('id').all())
+	}
+	return render(request, "users/users_list.html", context)
+```
 
 
 ## Testing code
