@@ -20,4 +20,9 @@ Refactoring (include a subsection for each code smell)
 |**Date**|**Description**|**Contributors**|**Duration**|
 |:-------:|:----:|:----:|:-----:|
 |16-03-2022|Fixed _test_login_ test|Taimur|10m|
+|16-03-2022|Identified code smell|Eric|45m|
+|17-03-2022|Fixed Google Cloud Storage blocking enpoints|Eric|2h|
+|17-03-2022|Wrote tests to test my smell code before and after fix|Eric|1h|
+|17-03-2022|Attempted to fix users/views.py user_list() smell|Eric|2h|
+|18-03-2022|fixed user_list() smell|Eric|1h| 
 |17-03-2022|Created Milestone 2 report skeleton|Taimur|10m|
