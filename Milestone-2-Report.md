@@ -104,3 +104,4 @@ def friendsOfFriends(self):
 |17-03-2022|Attempted to fix users/views.py user_list() smell|Eric|2h|
 |17-03-2022|Created Milestone 2 report skeleton|Taimur|10m|
 |18-03-2022|fixed user_list() smell|Eric|1h| 
+|18=03-2022|Added my contributions to report|Eric|1h|
