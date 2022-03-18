@@ -66,8 +66,11 @@ def users_list(request):
 
 
 ## Testing code
-Testing code: describe the coverage of the impacted code and any tests that you needed to add
 
+ByteWalk originally had no tests. For the previous milestone we created a basic test to verify that registration works. For this milestone we needed to test each endpoint that the refactored code modified. 
+
+### Test - users_list()
+For this endpoint, a test was created that creates 100 users, gives each of them 5 friends and then executes the endpoint. This test was confirmed to pass before and after the refactor. 
 
 ## Refactoring
 Refactoring (include a subsection for each code smell)
