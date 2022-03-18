@@ -19,5 +19,5 @@ Refactoring (include a subsection for each code smell)
 ## Team work log 
 |**Date**|**Description**|**Contributors**|**Duration**|
 |:-------:|:----:|:----:|:-----:|
-|16-03-2022|Fixed /test_login/ test|Taimur|10m|
+|16-03-2022|Fixed _test_login_ test|Taimur|10m|
 |17-03-2022|Created Milestone 2 report skeleton|Taimur|10m|
