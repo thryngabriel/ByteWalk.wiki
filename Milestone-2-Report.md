@@ -3,7 +3,7 @@ The chosen project is called ByteWalk, and it is a photo-sharing web application
 
 ## Code Smells
 
-### 1. Long Method - users_list()
+### 1. Long Method – users_list()
 [Link to Issue](https://github.com/kgabriel113/ByteWalk/issue/18)<br/>
 Normally methods are long because, over time, more and more code gets added. This was not the case with this function, it was long because it was poorly designed to use loops to filter database results and even had a redundant loop. This is not only a bad practice, but also is much slower than filtering using the database and was very hard to read. I identified this code smell by reading through the code of the project and notice this function being much longer than the others in the same file, I did not use any code smell detection tools. This is what we were working with before:
 ```
@@ -89,7 +89,7 @@ Duplicated code (appears in both functions):
 ```
 
 
-### 3. Primitive Obsession - my_profile() (and profile_view())
+### 3. Primitive Obsession – my_profile() (and profile_view())
 In the my_profile endpoint, part of preparing information to fill out the returned html page template is determining whether a given user has sent or received a friend request from the logged-in user. (This code is also duplicated in profile_view(), which is smell 2 in this report). One of the "returned" values to be sent to the template is button_status. Its value is a string corresponding to some state (friend request sent, friend request received, already friends, or not friends and no request sent/received). 
 
 Primitive obsession and accumulator pattern:
@@ -118,13 +118,13 @@ In the feed section of the app, the same code was being executed in different fu
 
 ByteWalk originally had no tests. For the previous milestone we created a basic test to verify that registration works. For this milestone we needed to test each endpoint that the refactored code modified. 
 
-###  Smell 1 Test - users_list()
+###  Smell 1 Test – users_list()
 For this endpoint, a test was created that creates 100 users, gives each of them 5 friends and then executes the endpoint. This test was confirmed to pass before and after the refactor. 
 
-### Smells 2 & 3 Test - my_profile()
+### Smells 2 & 3 Test – my_profile()
 This endpoint test asserts that the /my-profile/ endpoint still works, before and after refactoring changes impacting the endpoint (my_profile() in users/views.py). It is part of a test suite and shares its setup with the next test (test_some_profile()) since both endpoints require login. The setup logs in a default user. This test is part of the coverage for changes for smells 1 and 2 in this report (code duplication and primitive obsession).
 
-### Smells 2 & 3 Test - test_some_profile()
+### Smells 2 & 3 Test – test_some_profile()
 After the setup (shared with the my_profile test), this endpoint test asserts that the /users/<slug>/ endpoint still works before and after related refactoring changes. This test is the other part of the coverage for changes for smells 1 and 2 in this report (code duplication and primitive obsession).
 
 ### Smell 4 Test – login_test()
@@ -132,7 +132,7 @@ This test ensures that a client is logged into the app. In the setup(), we regis
 
 
 ## Refactoring
-Refactoring (include a subsection for each code smell)
+
 ### 1. Refactor user_list()
 [Link to PR](https://github.com/kgabriel113/ByteWalk/pull/20) <br/>
 I wanted to refactor this function to make it shorter and remove some of the for loops involved in the function. When I read and understood what it was doing, my plan shifted to use the database to query the data instead of using python loops. Django provides the QuerySet class to help with querying the database, this is ideally what should be used in this case.
