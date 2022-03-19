@@ -201,6 +201,17 @@ class FriendRequestState(enum.Enum):
     friends = 'none'
 ```
 
+### 4. Extract method – filter_like()
+To address the code smell, we extracted the duplicate code and converted it into a method.
+```
+@login_required
+	def filter_like(u, p):
+		like_data = Like.objects.filter(user=u, post=p)
+		return like_data
+
+```
+After making the new method, we first created tests, as mentioned in the section above. Once the test ran successfully, we then refactored the code in feed/views.py. We did this by removing the duplicate code sections and added the function call in its place. We then ran the tests again and ensured they were successful.
+
 
 ## Team work log 
 |**Date**|**Description**|**Contributors**|**Duration**|
