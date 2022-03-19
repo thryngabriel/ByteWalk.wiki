@@ -91,9 +91,25 @@ Duplicated code (appears in both functions):
 
 
 ### 3. Primitive Obsession - my_profile() (and profile_view())
-In the my_profile endpoint, part of preparing information to fill out the returned html page template is determining whether a given user has sent or received a friend request from the logged-in user. (This code is also duplicated in profile_view(), which is smell 2 in this report). One of the "returned" values to be sent to the template is button_status. Its value is a string corresponding to some state (business). The way this part of the code is written is also smelly because it uses a mutable variable to track the state of button_status, and the value of button_status often changes from an incorrect value to a correct value.
+In the my_profile endpoint, part of preparing information to fill out the returned html page template is determining whether a given user has sent or received a friend request from the logged-in user. (This code is also duplicated in profile_view(), which is smell 2 in this report). One of the "returned" values to be sent to the template is button_status. Its value is a string corresponding to some state (friend request sent, friend request received, already friends, or not friends and no request sent/received). 
 
+Primitive obsession and accumulator pattern:
+```
+# is this user our friend
+	button_status = 'none'
+	if p not in request.user.profile.friends.all():
+		button_status = 'not_friend'
 
+		# if we have sent him a friend request
+		if len(FriendRequest.objects.filter(
+			from_user=request.user).filter(to_user=you)) == 1:
+				button_status = 'friend_request_sent'
+
+		if len(FriendRequest.objects.filter(
+			from_user=p.user).filter(to_user=request.user)) == 1:
+				button_status = 'friend_request_received'
+```
+The way this part of the code is written is also smelly because it uses a mutable variable to track the state of button_status, and the value of button_status often changes from an incorrect value to a correct value, which could lead to unexpected behavior if the if/then statements executed incorrectly.
 
 
 ## Testing code
