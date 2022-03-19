@@ -173,6 +173,7 @@ def friendsOfFriends(self):
 
 
 ### 2. Extract class (addressing duplicate code smell)
+[Link to PR](https://github.com/kgabriel113/ByteWalk/pull/23)</br>
 I created a new class, FriendRequestManager, to refactor the duplicate code from my_profile() and profile_view(). Django conventions mean that views.py is meant for MVC "controller" functions that take an http request and gather information to send to an html template. I created a new file, functions.py, for my new class because it does not belong in views.py because it is a helper/manager class, not a controller.
 New class: FriendRequestManager
 ```
@@ -191,6 +192,7 @@ class FriendRequestManager:
 I also refactored the if statements to use return values when a state is confirmed, instead of using a mutable variable.
 
 ### 3. Extract enum class (addressing primitive obsession code smell)
+[Link to PR](https://github.com/kgabriel113/ByteWalk/pull/23)</br>
 After extracting FriendRequestManager for smell 2, I extracted an enum class (FriendRequestState) to deal with primitive obsession. Instead of using string values to manage "button state", a finite set of enum values representing the possible states is available. The string values themselves remain unchanged so as not to affect the return template. The enum value names are also now more semantic and make more sense than their original string counterparts, ie FriendRequestState.sent instead of "friend_request_sent" and FriendRequestState.friends instead of "none".
 
 New class: FriendRequestState
