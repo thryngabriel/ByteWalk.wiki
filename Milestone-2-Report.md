@@ -51,12 +51,23 @@ def users_list(request):
     return render(request, "users/users_list.html", context)
 ```
 Note: comments were added to this code by me for both my and your understanding. <br/>
+
+### Code Duplication - my_profile() and profile_view()
+The same code is written twice in my_profile() and profile_view(), which is a code duplication smell. These functions are in views.py; in Django, "view" functions are responsible for handling web endpoints (similar to a controller in traditional MVC). I found the code smell because when I was in the process of fixing another code smell (primitive obsession, smell #3 in this report) I realized I had started editing profile_view() when I had originally noticed the issue in my_profile().
+
+
 ## Testing code
 
 ByteWalk originally had no tests. For the previous milestone we created a basic test to verify that registration works. For this milestone we needed to test each endpoint that the refactored code modified. 
 
 ### Test - users_list()
 For this endpoint, a test was created that creates 100 users, gives each of them 5 friends and then executes the endpoint. This test was confirmed to pass before and after the refactor. 
+
+### Test - my_profile()
+This endpoint test asserts that the /my-profile/ endpoint still works, before and after refactoring changes impacting the endpoint (my_profile() in users/views.py). It is part of a test suite and shares its setup with the next test (test_some_profile()) since both endpoints require login. The setup logs in a default user. This test is part of the coverage for changes for smells 1 and 2 in this report (code duplication and primitive obsession).
+
+### Test - test_some_profile()
+After the setup (shared with the my_profile test), this endpoint test asserts that the /users/<slug>/ endpoint still works before and after related refactoring changes. This test is the other part of the coverage for changes for smells 1 and 2 in this report (code duplication and primitive obsession).
 
 ## Refactoring
 Refactoring (include a subsection for each code smell)
