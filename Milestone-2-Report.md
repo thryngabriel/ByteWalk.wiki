@@ -219,8 +219,8 @@ After making the new method, we first created tests, as mentioned in the section
 |16-03-2022|Fixed _test_login_ test|Taimur|10m|
 |16-03-2022|Learning how to use Django|Kathryn|1h|
 |16-03-2022|Identified code smell|Eric|45m|
-|17-03-2022|Fixed Google Cloud Storage blocking enpoints|Eric|2h|
-|17-03-2022|Learning Django Testing|Taimur|1h|
+|17-03-2022|Fixed Google Cloud Storage blocking endpoints|Eric|2h|
+|17-03-2022|Learned Django Testing|Taimur|1h|
 |17-03-2022|Wrote tests to test my smell code before and after fix|Eric|1h|
 |17-03-2022|Wrote tests for profile view endpoints|Kathryn|1h|
 |17-03-2022|Fixed code duplication code smell|Kathryn|2h|
