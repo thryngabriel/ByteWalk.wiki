@@ -111,7 +111,7 @@ Primitive obsession and accumulator pattern:
 The way this part of the code is written is also smelly because it uses a mutable variable to track the state of button_status, and the value of button_status often changes from an incorrect value to a correct value, which could lead to unexpected behavior if the if/then statements executed incorrectly.
 
 ### 4. Code Duplication – post_detail(), search_posts(), like()
-In the feed section of the app, the same code was being executed in different functions. To aid with readability and organization, the duplicate code was added to a function that better resembled its purpose - filter_like().
+In the feed section of the app, the same code was being executed in different functions. To aid with readability and organization, the duplicate code was added to a function that better resembled its purpose – filter_like().
 
 
 ## Testing code
@@ -129,6 +129,12 @@ After the setup (shared with the my_profile test), this endpoint test asserts th
 
 ### Smell 4 Test – login_test()
 This test ensures that a client is logged into the app. In the setup(), we register a client and then attempt to log them into the system. Once the client is logged in, we create a new post using that client. Then we assert that the response’s status code is a success – 200.
+
+### Smell 4 Test – search_post()
+Once a client has created a post, we test if that post can be searched. First, we seek out the post id using the Post model for the app. Then we send a request to the search_posts view endpoint. We then use the same status code success assertion of 200.
+
+### Smell 4 Test – test_like_true() & test_like_false ()
+Similar to search_post() test, we seek out the post id. Then we send a request to _like_ that post by providing a true value to the view of like(). We then use the assertion, this time testing for 302 – successful redirection. To test for a false _like_, we use the same steps and the same assertions. Only difference is providing a false value to the view.
 
 
 ## Refactoring
