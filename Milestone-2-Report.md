@@ -110,7 +110,7 @@ Primitive obsession and accumulator pattern:
 ```
 The way this part of the code is written is also smelly because it uses a mutable variable to track the state of button_status, and the value of button_status often changes from an incorrect value to a correct value, which could lead to unexpected behavior if the if/then statements executed incorrectly.
 
-### 4. Code Duplication - post_detail(), search_posts(), like()
+### 4. Code Duplication – post_detail(), search_posts(), like()
 In the feed section of the app, the same code was being executed in different functions. To aid with readability and organization, the duplicate code was added to a function that better resembled its purpose - filter_like().
 
 
