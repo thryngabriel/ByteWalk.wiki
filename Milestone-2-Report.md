@@ -55,12 +55,9 @@ Note: comments were added to this code by me for both my and your understanding.
 ### 2. Code Duplication - my_profile() and profile_view()
 The same code is written twice in my_profile() and profile_view(), which is a code duplication smell. These functions are in views.py; in Django, "view" functions are responsible for handling web endpoints (similar to a controller in traditional MVC). I found the code smell because when I was in the process of fixing another code smell (primitive obsession, smell #3 in this report) I realized I had started editing profile_view() when I had originally noticed the issue in my_profile().
 
-my_profile() duplicated code:
-`
-@login_required
-def my_profile(request):
-	p = request.user.profile
-	you = p.user
+Duplicated code (appears in both functions):
+```
+        ...
 	sent_friend_requests = FriendRequest.objects.filter(from_user=you)
 	rec_friend_requests = FriendRequest.objects.filter(to_user=you)
 	user_posts = Post.objects.filter(user_name=you)
@@ -90,44 +87,7 @@ def my_profile(request):
 	}
 
 	return render(request, "users/profile.html", context)
-`
-
-profile_view() duplicated code:
-`
-p = Profile.objects.filter(slug=slug).first()
-	u = p.user
-	sent_friend_requests = FriendRequest.objects.filter(from_user=p.user)
-	rec_friend_requests = FriendRequest.objects.filter(to_user=p.user)
-	user_posts = Post.objects.filter(user_name=u)
-
-	friends = p.friends.all()
-
-	# is this user our friend
-	button_status = 'none'
-	if p not in request.user.profile.friends.all():
-		button_status = 'not_friend'
-
-		# if we have sent him a friend request
-		if len(FriendRequest.objects.filter(
-			from_user=request.user).filter(to_user=p.user)) == 1:
-				button_status = 'friend_request_sent'
-
-		# if we have recieved a friend request
-		if len(FriendRequest.objects.filter(
-			from_user=p.user).filter(to_user=request.user)) == 1:
-				button_status = 'friend_request_received'
-
-	context = {
-		'u': u,
-		'button_status': button_status,
-		'friends_list': friends,
-		'sent_friend_requests': sent_friend_requests,
-		'rec_friend_requests': rec_friend_requests,
-		'post_count': user_posts.count
-	}
-
-	return render(request, "users/profile.html", context)
-`
+```
 
 
 ### 3. Primitive Obsession - my_profile() (and profile_view())
