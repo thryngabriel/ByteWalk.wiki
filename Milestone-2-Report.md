@@ -52,6 +52,7 @@ def users_list(request):
 Note: comments were added to this code by me for both my and your understanding. <br/>
 
 ### 2. Code Duplication – my_profile() and profile_view()
+[Link to Issue](https://github.com/kgabriel113/ByteWalk/issues/22)<br/>
 The same code is written twice in my_profile() and profile_view(), which is a code duplication smell. These functions are in views.py; in Django, "view" functions are responsible for handling web endpoints (similar to a controller in traditional MVC). I found the code smell because when I was in the process of fixing another code smell (primitive obsession, smell #3 in this report) I realized I had started editing profile_view() when I had originally noticed the issue in my_profile().
 
 Duplicated code (appears in both functions):
@@ -90,6 +91,7 @@ Duplicated code (appears in both functions):
 
 
 ### 3. Primitive Obsession – my_profile() (and profile_view())
+[Link to Issue](https://github.com/kgabriel113/ByteWalk/issues/22)</br>
 In the my_profile endpoint, part of preparing information to fill out the returned html page template is determining whether a given user has sent or received a friend request from the logged-in user. (This code is also duplicated in profile_view(), which is smell 2 in this report). One of the "returned" values to be sent to the template is button_status. Its value is a string corresponding to some state (friend request sent, friend request received, already friends, or not friends and no request sent/received). 
 
 Primitive obsession and accumulator pattern:
