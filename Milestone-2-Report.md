@@ -220,12 +220,17 @@ After making the new method, we first created tests, as mentioned in the section
 |16-03-2022|Learning how to use Django|Kathryn|1h|
 |16-03-2022|Identified code smell|Eric|45m|
 |17-03-2022|Fixed Google Cloud Storage blocking enpoints|Eric|2h|
+|17-03-2022|Learning Django Testing|Taimur|1h|
 |17-03-2022|Wrote tests to test my smell code before and after fix|Eric|1h|
 |17-03-2022|Wrote tests for profile view endpoints|Kathryn|1h|
 |17-03-2022|Fixed code duplication code smell|Kathryn|2h|
+|17-03-2022|Extracted method for Refactor|Taimur|30m|
 |17-03-2022|Attempted to fix users/views.py user_list() smell|Eric|2h|
+|17-03-2022|Created test suite for Feed section|Taimur|2h|
 |17-03-2022|Created Milestone 2 report skeleton|Taimur|10m|
 |17-03-2022|Fixed primitive obsession code smell|Kathryn|1h|
 |18-03-2022|fixed user_list() smell|Eric|1h| 
 |18-03-2022|Added my contributions to report|Eric|1h|
+|18-03-2022|Replaced code with new method created|Taimur|20m|
 |18-03-2022|Add to report|Kathryn|1h|
+|18-03-2022|Added my sections to report|Taimur|1h 15m|
