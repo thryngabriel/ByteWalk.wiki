@@ -128,6 +128,10 @@ This endpoint test asserts that the /my-profile/ endpoint still works, before an
 ### Smells 2 & 3 Test - test_some_profile()
 After the setup (shared with the my_profile test), this endpoint test asserts that the /users/<slug>/ endpoint still works before and after related refactoring changes. This test is the other part of the coverage for changes for smells 1 and 2 in this report (code duplication and primitive obsession).
 
+### Smell 4 Test – login_test()
+This test ensures that a client is logged into the app. In the setup(), we register a client and then attempt to log them into the system. Once the client is logged in, we create a new post using that client. Then we assert that the response’s status code is a success – 200.
+
+
 ## Refactoring
 Refactoring (include a subsection for each code smell)
 ### 1. Refactor user_list()
