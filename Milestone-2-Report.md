@@ -2,8 +2,9 @@
 The chosen project is called ByteWalk, and it is a photo-sharing web application built in Django. We found it by searching Github for Django projects that did not already have Github Actions set up. The reason for seeking out a Django project was that all group members are confident using Python, and two out of three group members have experience using Django. ByteWalk is a full-stack, non-trivial web application that has had multiple contributors over the last two years. There is a lot of refactoring potential for this project, since it uses Django 3 rather than Django 4, which is the current Django version. It will also be interesting to explore because it involves complex features such as authentication and file sharing.
 
 ## Code Smells
-
-### Long Method - users_list()
+Code smells: describe the identified code smells and how you identified them
+(List all Code Smells with short description )
+### 1. Long Method - users_list()
 [Link to Issue](https://github.com/kgabriel113/ByteWalk/issue/18)<br/>
 Normally methods are long because, over time, more and more code gets added. This was not the case with this function, it was long because it was poorly designed to use loops to filter database results and even had a redundant loop. This is not only a bad practice, but also is much slower than filtering using the database and was very hard to read. I identified this code smell by reading through the code of the project and notice this function being much longer than the others in the same file, I did not use any code smell detection tools. This is what we were working with before:
 ```
@@ -51,11 +52,88 @@ def users_list(request):
 ```
 Note: comments were added to this code by me for both my and your understanding. <br/>
 
-### Code Duplication - my_profile() and profile_view()
+### 2. Code Duplication - my_profile() and profile_view()
 The same code is written twice in my_profile() and profile_view(), which is a code duplication smell. These functions are in views.py; in Django, "view" functions are responsible for handling web endpoints (similar to a controller in traditional MVC). I found the code smell because when I was in the process of fixing another code smell (primitive obsession, smell #3 in this report) I realized I had started editing profile_view() when I had originally noticed the issue in my_profile().
 
-### Code Duplication - post_detail(), search_posts(), like()
-In the feed section within the app, the same code was being executed in different functions. In order to aid with readability and organization, the duplicate code was added to a function that better resembled its purpose - filter_like(). 
+my_profile() duplicated code:
+`
+@login_required
+def my_profile(request):
+	p = request.user.profile
+	you = p.user
+	sent_friend_requests = FriendRequest.objects.filter(from_user=you)
+	rec_friend_requests = FriendRequest.objects.filter(to_user=you)
+	user_posts = Post.objects.filter(user_name=you)
+	friends = p.friends.all()
+
+	# is this user our friend
+	button_status = 'none'
+	if p not in request.user.profile.friends.all():
+		button_status = 'not_friend'
+
+		# if we have sent him a friend request
+		if len(FriendRequest.objects.filter(
+			from_user=request.user).filter(to_user=you)) == 1:
+				button_status = 'friend_request_sent'
+
+		if len(FriendRequest.objects.filter(
+			from_user=p.user).filter(to_user=request.user)) == 1:
+				button_status = 'friend_request_received'
+
+	context = {
+		'u': you,
+		'button_status': button_status,
+		'friends_list': friends,
+		'sent_friend_requests': sent_friend_requests,
+		'rec_friend_requests': rec_friend_requests,
+		'post_count': user_posts.count
+	}
+
+	return render(request, "users/profile.html", context)
+`
+
+profile_view() duplicated code:
+`
+p = Profile.objects.filter(slug=slug).first()
+	u = p.user
+	sent_friend_requests = FriendRequest.objects.filter(from_user=p.user)
+	rec_friend_requests = FriendRequest.objects.filter(to_user=p.user)
+	user_posts = Post.objects.filter(user_name=u)
+
+	friends = p.friends.all()
+
+	# is this user our friend
+	button_status = 'none'
+	if p not in request.user.profile.friends.all():
+		button_status = 'not_friend'
+
+		# if we have sent him a friend request
+		if len(FriendRequest.objects.filter(
+			from_user=request.user).filter(to_user=p.user)) == 1:
+				button_status = 'friend_request_sent'
+
+		# if we have recieved a friend request
+		if len(FriendRequest.objects.filter(
+			from_user=p.user).filter(to_user=request.user)) == 1:
+				button_status = 'friend_request_received'
+
+	context = {
+		'u': u,
+		'button_status': button_status,
+		'friends_list': friends,
+		'sent_friend_requests': sent_friend_requests,
+		'rec_friend_requests': rec_friend_requests,
+		'post_count': user_posts.count
+	}
+
+	return render(request, "users/profile.html", context)
+`
+
+
+### 3. Primitive Obsession - my_profile() (and profile_view())
+In the my_profile endpoint, part of preparing information to fill out the returned html page template is determining whether a given user has sent or received a friend request from the logged-in user. (This code is also duplicated in profile_view(), which is smell 2 in this report). One of the "returned" values to be sent to the template is button_status. Its value is a string corresponding to some state (business). The way this part of the code is written is also smelly because it uses a mutable variable to track the state of button_status, and the value of button_status often changes from an incorrect value to a correct value.
+
+
 
 
 ## Testing code
