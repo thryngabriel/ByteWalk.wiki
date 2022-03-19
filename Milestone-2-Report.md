@@ -116,18 +116,18 @@ The way this part of the code is written is also smelly because it uses a mutabl
 
 ByteWalk originally had no tests. For the previous milestone we created a basic test to verify that registration works. For this milestone we needed to test each endpoint that the refactored code modified. 
 
-### Test - users_list()
+###  Smell 1 Test - users_list()
 For this endpoint, a test was created that creates 100 users, gives each of them 5 friends and then executes the endpoint. This test was confirmed to pass before and after the refactor. 
 
-### Test - my_profile()
+### Smells 2 & 3 Test - my_profile()
 This endpoint test asserts that the /my-profile/ endpoint still works, before and after refactoring changes impacting the endpoint (my_profile() in users/views.py). It is part of a test suite and shares its setup with the next test (test_some_profile()) since both endpoints require login. The setup logs in a default user. This test is part of the coverage for changes for smells 1 and 2 in this report (code duplication and primitive obsession).
 
-### Test - test_some_profile()
+### Smells 2 & 3 Test - test_some_profile()
 After the setup (shared with the my_profile test), this endpoint test asserts that the /users/<slug>/ endpoint still works before and after related refactoring changes. This test is the other part of the coverage for changes for smells 1 and 2 in this report (code duplication and primitive obsession).
 
 ## Refactoring
 Refactoring (include a subsection for each code smell)
-### Refactor user_list()
+### 1. Refactor user_list()
 [Link to PR](https://github.com/kgabriel113/ByteWalk/pull/20) <br/>
 I wanted to refactor this function to make it shorter and remove some of the for loops involved in the function. When I read and understood what it was doing, my plan shifted to use the database to query the data instead of using python loops. Django provides the QuerySet class to help with querying the database, this is ideally what should be used in this case.
 
@@ -158,17 +158,51 @@ def friendsOfFriends(self):
 ```
 
 
-### Refactoring 1: describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result.  Demonstrate that the refactoring has not broken the software (run the unit tests)
-### Refactoring 2: …
+### 2. Extract class (addressing duplicate code smell)
+I created a new class, FriendRequestManager, to refactor the duplicate code from my_profile() and profile_view(). Django conventions mean that views.py is meant for MVC "controller" functions that take an http request and gather information to send to an html template. I created a new file, functions.py, for my new class because it does not belong in views.py because it is a helper/manager class, not a controller.
+New class: FriendRequestManager
+```
+class FriendRequestManager:
+    # friend_profile: Profile object to check friend request status against
+    # requesting_user: user (ie from request.user)
+    def get_friend_request_status(friend_profile: Profile, requesting_user: Profile.user):
+        if friend_profile not in requesting_user.profile.friends.all():
+            if len(FriendRequest.objects.filter(from_user=requesting_user).filter(to_user=friend_profile.user)) == 1:
+                return FriendRequestState.sent
+            if len(FriendRequest.objects.filter(from_user=friend_profile.user).filter(to_user=requesting_user)) == 1:
+                return FriendRequestState.received
+            return FriendRequestState.not_friends
+        return FriendRequestState.friends
+```
+I also refactored the if statements to use return values when a state is confirmed, instead of using a mutable variable.
+
+### 3. Extract enum class (addressing primitive obsession code smell)
+After extracting FriendRequestManager for smell 2, I extracted an enum class (FriendRequestState) to deal with primitive obsession. Instead of using string values to manage "button state", a finite set of enum values representing the possible states is available. The string values themselves remain unchanged so as not to affect the return template. The enum value names are also now more semantic and make more sense than their original string counterparts, ie FriendRequestState.sent instead of "friend_request_sent" and FriendRequestState.friends instead of "none".
+
+New class: FriendRequestState
+```
+# convert semantic friend request state to the strings used by the template
+class FriendRequestState(enum.Enum):
+    sent = 'friend_request_sent'
+    received = 'friend_request_received'
+    not_friends = 'not_friend'
+    friends = 'none'
+```
+
 
 ## Team work log 
 |**Date**|**Description**|**Contributors**|**Duration**|
 |:-------:|:----:|:----:|:-----:|
 |16-03-2022|Fixed _test_login_ test|Taimur|10m|
+|16-03-2022|Learning how to use Django|Kathryn|1h|
 |16-03-2022|Identified code smell|Eric|45m|
 |17-03-2022|Fixed Google Cloud Storage blocking enpoints|Eric|2h|
 |17-03-2022|Wrote tests to test my smell code before and after fix|Eric|1h|
+|17-03-2022|Wrote tests for profile view endpoints|Kathryn|1h|
+|17-03-2022|Fixed code duplication code smell|Kathryn|2h|
 |17-03-2022|Attempted to fix users/views.py user_list() smell|Eric|2h|
 |17-03-2022|Created Milestone 2 report skeleton|Taimur|10m|
+|17-03-2022|Fixed primitive obsession code smell|Kathryn|1h|
 |18-03-2022|fixed user_list() smell|Eric|1h| 
 |18-03-2022|Added my contributions to report|Eric|1h|
+|18-03-2022|Add to report|Kathryn|1h|
