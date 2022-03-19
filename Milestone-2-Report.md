@@ -91,7 +91,7 @@ Duplicated code (appears in both functions):
 
 
 ### 3. Primitive Obsession – my_profile() (and profile_view())
-[Link to Issue](https://github.com/kgabriel113/ByteWalk/issues/22)</br>
+[Link to Issue](https://github.com/kgabriel113/ByteWalk/issues/22)<br/>
 In the my_profile endpoint, part of preparing information to fill out the returned html page template is determining whether a given user has sent or received a friend request from the logged-in user. (This code is also duplicated in profile_view(), which is smell 2 in this report). One of the "returned" values to be sent to the template is button_status. Its value is a string corresponding to some state (friend request sent, friend request received, already friends, or not friends and no request sent/received). 
 
 Primitive obsession and accumulator pattern:
@@ -173,7 +173,7 @@ def friendsOfFriends(self):
 
 
 ### 2. Extract class (addressing duplicate code smell)
-[Link to PR](https://github.com/kgabriel113/ByteWalk/pull/23)</br>
+[Link to PR](https://github.com/kgabriel113/ByteWalk/pull/23)<br/>
 I created a new class, FriendRequestManager, to refactor the duplicate code from my_profile() and profile_view(). Django conventions mean that views.py is meant for MVC "controller" functions that take an http request and gather information to send to an html template. I created a new file, functions.py, for my new class because it does not belong in views.py because it is a helper/manager class, not a controller.
 New class: FriendRequestManager
 ```
@@ -192,7 +192,7 @@ class FriendRequestManager:
 I also refactored the if statements to use return values when a state is confirmed, instead of using a mutable variable.
 
 ### 3. Extract enum class (addressing primitive obsession code smell)
-[Link to PR](https://github.com/kgabriel113/ByteWalk/pull/23)</br>
+[Link to PR](https://github.com/kgabriel113/ByteWalk/pull/23)<br/>
 After extracting FriendRequestManager for smell 2, I extracted an enum class (FriendRequestState) to deal with primitive obsession. Instead of using string values to manage "button state", a finite set of enum values representing the possible states is available. The string values themselves remain unchanged so as not to affect the return template. The enum value names are also now more semantic and make more sense than their original string counterparts, ie FriendRequestState.sent instead of "friend_request_sent" and FriendRequestState.friends instead of "none".
 
 New class: FriendRequestState
