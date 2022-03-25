@@ -6,4 +6,5 @@ The chosen project is called ByteWalk, and it is a photo-sharing web application
 ## Team work log 
 |**Date**|**Description**|**Contributors**|**Duration**|
 |:-------:|:----:|:----:|:-----:|
-|27-01-2022|Created |Eric, Kathryn, & Taimur|2h|
+|24-03-2022|Created Milestone 3 report skeleton|Taimur|10m|
+|24-03-2022|Identified Feature to incorporate (Research)|Taimur|1hr|
