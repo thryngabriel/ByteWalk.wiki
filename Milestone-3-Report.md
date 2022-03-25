@@ -19,4 +19,6 @@ In 2021, Instagram & Facebook introduced a feature in an attempt to 'depressuriz
 |24-03-2022|Created Milestone 3 report skeleton|Taimur|10m|
 |24-03-2022|Identified Feature to incorporate (Research)|Taimur|1h|
 |25-03-2022|Implemented new feature - Hide Likes Count |Taimur|8h|
-|26-03-2022|Added feature content into Report|Taimur|45m|
+|26-03-2022|Added Feature content into Report|Taimur|45m|
+|27-03-2022|Added Implementation content into Report|Taimur|1h|
+
