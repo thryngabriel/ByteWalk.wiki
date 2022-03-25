@@ -1,0 +1,9 @@
+## Introduction
+The chosen project is called ByteWalk, and it is a photo-sharing web application built in Django. We found it by searching Github for Django projects that did not already have Github Actions set up. The reason for seeking out a Django project was that all group members are confident using Python, and two out of three group members have experience using Django. ByteWalk is a full-stack, non-trivial web application that has had multiple contributors over the last two years. There is a lot of refactoring potential for this project, since it uses Django 3 rather than Django 4, which is the current Django version. It will also be interesting to explore because it involves complex features such as authentication and file sharing.
+
+## Feature - Hide Likes Count (Taimur)
+
+## Team work log 
+|**Date**|**Description**|**Contributors**|**Duration**|
+|:-------:|:----:|:----:|:-----:|
+|27-01-2022|Created |Eric, Kathryn, & Taimur|2h|
