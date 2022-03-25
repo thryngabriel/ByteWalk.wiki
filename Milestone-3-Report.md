@@ -3,7 +3,7 @@ The chosen project is called ByteWalk, and it is a photo-sharing web application
 
 ## Feature 
 ### Hide Likes Count (Taimur)
-In 2021, Instagram & Facebook introduced a feature in an attempt to 'depressurize' users on the social apps. This feature allowed users to hide likes from posts. 
+In 2021, Instagram & Facebook introduced a feature in an attempt to 'depressurize' users on the social apps. This feature allowed users to hide likes from posts. When we started working on ByteWalk, I realized it was also a similar social media app. It only seemed fitting to give the users of ByteWalk a similar choice to hide likes. 
 
 
 ## Bug
@@ -18,5 +18,5 @@ In 2021, Instagram & Facebook introduced a feature in an attempt to 'depressuriz
 |:-------:|:----:|:----:|:-----:|
 |24-03-2022|Created Milestone 3 report skeleton|Taimur|10m|
 |24-03-2022|Identified Feature to incorporate (Research)|Taimur|1h|
-|25-03-2022|Implemented new feature (Hide Likes Count)|Taimur|8h|
-|26-03-2022|Added feature content into Report|Taimur|2h|
+|25-03-2022|Implemented new feature - Hide Likes Count |Taimur|8h|
+|26-03-2022|Added feature content into Report|Taimur|45m|
