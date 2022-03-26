@@ -42,7 +42,8 @@ I then sent this variable to render in the respective HTML using the variable I 
 
 Finally, this is what it looks like now.
 
-![toggle-off](https://user-images.githubusercontent.com/55566505/160216394-5783d7d5-0e79-411d-a92f-74df14b7aca0.png) ![toggle-on](https://user-images.githubusercontent.com/55566505/160216372-edfa8eab-2959-41c0-9f19-9ed1b04ab23c.png)                      
+![toggle-off](https://user-images.githubusercontent.com/55566505/160216394-5783d7d5-0e79-411d-a92f-74df14b7aca0.png) ![toggle-on](https://user-images.githubusercontent.com/55566505/160216452-b98edfce-8ca5-4725-bc50-feb2b0bff697.png)
+                    
 
 (Show picture which shows Like count)                                 (Show picture which doesn’t show Like count)
 
