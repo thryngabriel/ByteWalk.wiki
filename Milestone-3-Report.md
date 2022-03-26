@@ -17,11 +17,14 @@ At first glance, ‘hiding likes’ seems to be an easy problem to solve. Howeve
 (Insert image of whole Update Profile)
 
 For this I used Django’s Forms and Models. In user.models.py, I added a new BooleanField which would act as my checkbox for the Hide Likes toggle. I did the same in user.forms.py. 
-`class ProfileUpdateForm(forms.ModelForm):
+```
+    class ProfileUpdateForm(forms.ModelForm):
         hide_like_counts = forms.BooleanField(required=False)
+
     class Meta:
         model = Profile
-        fields = ['bio', 'image', 'hide_like_counts']`
+        fields = ['bio', 'image', 'hide_like_counts']
+```
 
 ` 
 class Profile(models.Model):
