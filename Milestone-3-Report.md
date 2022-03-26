@@ -16,7 +16,6 @@ For this I used Django’s Forms and Models. In user.models.py, I added a new Bo
 `
     class ProfileUpdateForm(forms.ModelForm):
         hide_like_counts = forms.BooleanField(required=False)
-    
     class Meta:
         model = Profile
         fields = ['bio', 'image', 'hide_like_counts']
