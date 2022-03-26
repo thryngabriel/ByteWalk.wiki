@@ -14,7 +14,7 @@ In 2021, Instagram & Facebook introduced a feature in an attempt to 'depressuriz
 
 At first glance, ‘hiding likes’ seems to be an easy problem to solve. However, if it was that easy, Facebook & Instagram wouldn’t have taken too long to incorporate it into their apps. Things were slightly different in ByteWalk. To give the users a choice to activate the feature, I had to create a checkbox that would act as a toggle for them. Before that, I also had to determine an ideal place to put the toggle. ByteWalk didn’t have any user’s settings, instead it had an ‘Update Profile’ section. Without changing the code too much that it becomes a whole new app, I decided to place the toggle in that section as user’s would come to ‘update’ their profile which would contain that setting.
 
-(Insert image of whole Update Profile)
+![UpdateProfile](https://user-images.githubusercontent.com/55566505/160216347-7bfe5280-d6b5-495e-9526-db2f99b6c158.jpg)
 
 For this I used Django’s Forms and Models. In user.models.py, I added a new BooleanField which would act as my checkbox for the Hide Likes toggle. I did the same in user.forms.py. 
 ```
@@ -35,12 +35,14 @@ class Profile(models.Model):
 The toggle’s value (1 or 0) was recorded by using the ‘ProfileUpdateForm’, which stored the value in our model.
 Next step was to change the if conditions within the HTML as the views would use these to render the content. After adding another condition to account for the ‘hide_like_counts’ in the concerned HTML files, it was time to change the views.
 I worked on feed.views.py and checked with the urls.py file to see which view rendered which HTML. After finding which functions I’d need to work on, I began by analyzing the functions to see how I could incorporate my feature. I used Django’s QuerySet to get the value for ‘hide likes’ toggle.
-`hide_like_counts = Profile.objects.filter(user=user, hide_like_counts=True)`
+
+```hide_like_counts = Profile.objects.filter(user=user, hide_like_counts=True)```
+
 I then sent this variable to render in the respective HTML using the variable I had already provided.
 
 Finally, this is what it looks like now.
 
-(Show picture which shows toggled off part)                          (Show picture which shows toggled on part)
+![toggle-off](https://user-images.githubusercontent.com/55566505/160216394-5783d7d5-0e79-411d-a92f-74df14b7aca0.png) ![toggle-on](https://user-images.githubusercontent.com/55566505/160216372-edfa8eab-2959-41c0-9f19-9ed1b04ab23c.png)                      
 
 (Show picture which shows Like count)                                 (Show picture which doesn’t show Like count)
 
