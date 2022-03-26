@@ -48,7 +48,7 @@ Finally, this is what it looks like now.
 ---
 
 ![toggle-on](https://user-images.githubusercontent.com/55566505/160216488-f2aab6c2-9aa2-46db-81fd-d71e4a382f83.png)
-!LikeCountHidden](https://user-images.githubusercontent.com/55566505/160216601-4159817b-c54f-426e-9a8f-3910b0658db7.png)
+![LikeCountHidden](https://user-images.githubusercontent.com/55566505/160216601-4159817b-c54f-426e-9a8f-3910b0658db7.png)
 
 
 ## Test
