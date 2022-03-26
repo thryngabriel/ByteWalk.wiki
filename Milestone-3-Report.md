@@ -13,18 +13,19 @@ In 2021, Instagram & Facebook introduced a feature in an attempt to 'depressuriz
 At first glance, ‘hiding likes’ seems to be an easy problem to solve. However, if it was that easy, Facebook & Instagram wouldn’t have taken too long to incorporate it into their apps. Things were slightly different in ByteWalk. To give the users a choice to activate the feature, I had to create a checkbox that would act as a toggle for them. Before that, I also had to determine an ideal place to put the toggle. ByteWalk didn’t have any user’s settings, instead it had an ‘Update Profile’ section. Without changing the code too much that it becomes a whole new app, I decided to place the toggle in that section as user’s would come to ‘update’ their profile which would contain that setting.
 (Insert image of whole Update Profile)
 For this I used Django’s Forms and Models. In user.models.py, I added a new BooleanField which would act as my checkbox for the Hide Likes toggle. I did the same in user.forms.py. 
-`class ProfileUpdateForm(forms.ModelForm):
-    hide_like_counts = forms.BooleanField(required=False)
+`
+    class ProfileUpdateForm(forms.ModelForm):
+        hide_like_counts = forms.BooleanField(required=False)
     
     class Meta:
         model = Profile
-        fields = ['bio', 'image', 'hide_like_counts']`
+        fields = ['bio', 'image', 'hide_like_counts']
+`
 
-` class Profile(models.Model):
+` 
+class Profile(models.Model):
     …
-
     hide_like_counts = models.BooleanField(default=False)
-
     …
 `
 The toggle’s value (1 or 0) was recorded by using the ‘ProfileUpdateForm’, which stored the value in our model.
