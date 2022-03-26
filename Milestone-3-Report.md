@@ -14,7 +14,7 @@ In 2021, Instagram & Facebook introduced a feature in an attempt to 'depressuriz
 
 At first glance, ‘hiding likes’ seems to be an easy problem to solve. However, if it was that easy, Facebook & Instagram wouldn’t have taken too long to incorporate it into their apps. Things were slightly different in ByteWalk. To give the users a choice to activate the feature, I had to create a checkbox that would act as a toggle for them. Before that, I also had to determine an ideal place to put the toggle. ByteWalk didn’t have any user’s settings, instead it had an ‘Update Profile’ section. Without changing the code too much that it becomes a whole new app, I decided to place the toggle in that section as user’s would come to ‘update’ their profile which would contain that setting.
 
-![UpdateProfile](https://user-images.githubusercontent.com/55566505/160216347-7bfe5280-d6b5-495e-9526-db2f99b6c158.jpg)
+![UpdateProfileChanged](https://user-images.githubusercontent.com/55566505/160216706-a11db9ff-114f-45bb-9978-b093d3b4aae2.jpg)
 
 For this I used Django’s Forms and Models. In user.models.py, I added a new BooleanField which would act as my checkbox for the Hide Likes toggle. I did the same in user.forms.py. 
 ```
@@ -42,11 +42,13 @@ I then sent this variable to render in the respective HTML using the variable I 
 
 Finally, this is what it looks like now.
 
-![toggle-off](https://user-images.githubusercontent.com/55566505/160216394-5783d7d5-0e79-411d-a92f-74df14b7aca0.png) ![toggle-on](https://user-images.githubusercontent.com/55566505/160216488-f2aab6c2-9aa2-46db-81fd-d71e4a382f83.png)
+![toggle-off](https://user-images.githubusercontent.com/55566505/160216394-5783d7d5-0e79-411d-a92f-74df14b7aca0.png)                    
 
-                    
+![LikeCountVisible](https://user-images.githubusercontent.com/55566505/160216623-56b1640b-72d7-4e9b-97a0-24178a9dc07e.png)    
 
-![LikeCountVisible](https://user-images.githubusercontent.com/55566505/160216623-56b1640b-72d7-4e9b-97a0-24178a9dc07e.png)                                 ![LikeCountHidden](https://user-images.githubusercontent.com/55566505/160216601-4159817b-c54f-426e-9a8f-3910b0658db7.png)
+---
+
+![toggle-on](https://user-images.githubusercontent.com/55566505/160216488-f2aab6c2-9aa2-46db-81fd-d71e4a382f83.png)                             ![LikeCountHidden](https://user-images.githubusercontent.com/55566505/160216601-4159817b-c54f-426e-9a8f-3910b0658db7.png)
 
 
 ## Test
