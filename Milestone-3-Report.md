@@ -40,7 +40,7 @@ I worked on feed.views.py and checked with the urls.py file to see which view re
 
 I then sent this variable to render in the respective HTML using the variable I had already provided.
 
-Finally, this is what it looks like now.
+Finally, this is what it looks like now:
 
 ![toggle-off](https://user-images.githubusercontent.com/55566505/160216394-5783d7d5-0e79-411d-a92f-74df14b7aca0.png)                    
 ![LikeCountVisible](https://user-images.githubusercontent.com/55566505/160216623-56b1640b-72d7-4e9b-97a0-24178a9dc07e.png)    
