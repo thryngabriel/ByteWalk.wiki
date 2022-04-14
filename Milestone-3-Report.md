@@ -42,10 +42,14 @@ I then sent this variable to render in the respective HTML using the variable I 
 
 Finally, this is what it looks like now.
 
+Before enabling "Hide likes":
+
 ![toggle-off](https://user-images.githubusercontent.com/55566505/160216394-5783d7d5-0e79-411d-a92f-74df14b7aca0.png)                    
 ![LikeCountVisible](https://user-images.githubusercontent.com/55566505/160216623-56b1640b-72d7-4e9b-97a0-24178a9dc07e.png)    
 
 ---
+
+After enabling "Hide likes":
 
 ![toggle-on](https://user-images.githubusercontent.com/55566505/160216488-f2aab6c2-9aa2-46db-81fd-d71e4a382f83.png)
 
