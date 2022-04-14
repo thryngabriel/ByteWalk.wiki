@@ -53,6 +53,8 @@ Finally, this is what it looks like now:
 
 
 ## Test
+### Hide Likes Count (Taimur)
+Testing was done manually by checking variables being sent to the HTMLs and seeing if the changes actually took place, as shown in the screenshots above.
 
 ## Team work log 
 |**Date**|**Description**|**Contributors**|**Duration**|
@@ -62,4 +64,5 @@ Finally, this is what it looks like now:
 |25-03-2022|Implemented new feature - Hide Likes Count |Taimur|8h|
 |26-03-2022|Added Feature content into Report|Taimur|45m|
 |27-03-2022|Added Implementation content into Report|Taimur|1h|
+|14-04-2022|Tested & Added Test content into Report|Taimur|30m|
 
