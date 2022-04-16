@@ -7,7 +7,11 @@ In 2021, Instagram & Facebook introduced a feature in an attempt to 'depressuriz
 
 
 ## Bug
-### (If anyone is doing this)
+### Conditional Rendering in Navigation Bar (Kathryn)
+
+In the navigation bar of the original app, one of the items ("Friends") is conditionally rendered so that it displays only when the user is logged in, which makes sense because the link goes to a view that requires login. But other navbar items that link to views requiring login are not conditionally rendered and always display ("Add New Friends" and the "Search Posts" feature.
+
+For consistency, either all or none of the links to views requiring login should be conditionally rendered. I chose to conditionally render all such fields (i.e. hide them when the user is not logged in, and show them when the user is logged in).
 
 ## Implementation
 ### Hide Likes Count (Taimur)
@@ -51,6 +55,21 @@ Finally, this is what it looks like now:
 
 ![LikeCountHidden](https://user-images.githubusercontent.com/55566505/160216601-4159817b-c54f-426e-9a8f-3910b0658db7.png)
 
+### Conditional Rendering in Navigation Bar (Kathryn)
+Conditional rendering is a common strategy for full-stack web applications that generate html based on code. Rather than having a separate html file for every possible case, blocks of code are added into the html file. In Django, template files prepare the html to return using a domain-specific language called "Django template language". Within Django template language, "tags" (identified using {% and %} notation) specify logic to be used when deciding how to generate the html file to be returned from the endpoint. Conventionally Django template language belongs in "template" files within the application (these are html files located in a directory named "templates", and templates are referenced/returned by views based on the name of the template file).
+
+To conditionally render the required navigation bar items, I added (and moved existing) tags surrounding them in the template files.
+
+_example: feed/templates/layout.html_
+``` 
+{% if user.is_authenticated %}
+  <a class="nav-item nav-link" href="{% url 'users_list' %}">Add New Friends</a>
+  <a class="nav-item nav-link" href="{% url 'friend_list' %}" >Friends</a>
+  ....
+{% else %}
+  ....
+{% endif %}
+```
 
 ## Test
 ### Hide Likes Count (Taimur)
