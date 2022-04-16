@@ -84,4 +84,8 @@ Testing was done manually by checking variables being sent to the HTMLs and seei
 |26-03-2022|Added Feature content into Report|Taimur|45m|
 |27-03-2022|Added Implementation content into Report|Taimur|1h|
 |14-04-2022|Tested & Added Test content into Report|Taimur|30m|
+|15-04-2022|Debug database issue|Kathryn|1h|
+|15-04-2022|Choosing feature or bug|Kathryn|1h|
+|15-04-2022|Fix bug: conditional navbar rendering|Kathryn|30m|
+|15-04-2022|Work on report|Kathryn|20m|
 
