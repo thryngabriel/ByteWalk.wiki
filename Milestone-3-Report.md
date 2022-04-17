@@ -5,6 +5,9 @@ The chosen project is called ByteWalk, and it is a photo-sharing web application
 ### Hide Likes Count (Taimur)
 In 2021, Instagram & Facebook introduced a feature in an attempt to 'depressurize' users on the social apps. This feature allowed users to hide likes from posts. When we started working on ByteWalk, I realized it was also a similar social media app. It only seemed fitting to give the users of ByteWalk a similar choice to hide likes. 
 
+### Add Interests to Profile (Eric)
+It's common for social media apps to ask some of your interests so they can recommend better content. It, therefore, makes sense for ByteWalk to also have an interests feature. This feature is just to add interests to the user's profile. It will need an additional page to add interests and users should be able to delete only their own interests. 
+
 
 ## Bug
 ### Conditional Rendering in Navigation Bar (Kathryn)
@@ -71,6 +74,19 @@ _example: feed/templates/layout.html_
 {% endif %}
 ```
 
+### Add Interests (Eric)
+
+To add interests to the users profile we needed to add a new class to the models and link it to the profile in a many-to-many fashion. This will automatically make the new tables we need in the database in the form of migrations. To make and run these migrations in Django you need to run `python manage.py makemigrations`, then `python manage.py migrate`. 
+
+The way the interests work is fairly simple. They are many to many so any profile can have as many interests as they want and any interest can has as many profiles linked to it as needed. Everytime an interest is added that has not been added by a different user, we need to first add it to the interest table. This will enable us in the future to suggest friends based on having similar interests or even suggest posts that are posted by users with similar interests.
+
+Once the proper tables are created, we can then add interests to the profile page. We first need to modify the view function corresponding to the profile page to add the interests to the context that gets passed into the template. Fortunately django provides an easy way to do this with QuerySet, I did this and limited it to 5 interests so the card doesn't stretch out the page too much. The template then needs to be modified to take the data that was passed in and render it on the screen. I generally avoid frontend at all costs, but it was fairly simple to get this working based on the friend requests section of the same page. I had to add in some conditional rendering because we want to be able to view the interests on the profiles of all users, but we only want to be able to edit them if we are that user.
+
+Once we were able to display the interests, we needed to add a page to add interests. I did this based on the search user page. The UI is a little but wonky, where the search bar is in the top navigation bar, but it worked nonetheless. The new page uses this bar and an add button that allow the use to add interests and the rest of the page show interest and show a brief overview of the profile. The users are additionally able to delete the interests from here.
+
+Finally we need to add the proper view functions to add the interests, show the new interests page and delete the interests. I did this with two separate view functions; one to delete and one to show and add based on the HTTP method. The delete function takes in the name of the interest and deletes the link between the logged in user and the interest. The function to show the new page and add the new interests checks the HTTP method 
+, then adds the new interest or gets their interests and sends then new template with their interests loaded in. 
+
 ## Test
 ### Hide Likes Count (Taimur)
 Testing was done manually by checking variables being sent to the HTMLs and seeing if the changes actually took place, as shown in the screenshots above.
@@ -88,4 +104,7 @@ Testing was done manually by checking variables being sent to the HTMLs and seei
 |15-04-2022|Choosing feature or bug|Kathryn|1h|
 |15-04-2022|Fix bug: conditional navbar rendering|Kathryn|30m|
 |15-04-2022|Work on report|Kathryn|20m|
+|17-04-2022|Choose feature|Eric|20m|
+|17-04-2022|Work on Feature|Eric|2h 30m|
+|17-04-2022|Work on Report|Eric|30m|
 
