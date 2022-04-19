@@ -98,6 +98,9 @@ Testing was done manually by checking variables being sent to the HTMLs and seei
 ### Interests 
 Testing was also done manually by adding interests to various users and checking if they are in the database, then deleting the interests and checking if they were taken out of the database. 
 
+### Conditional navbar render
+A test suite was written in feed/tests.py to ensure expected navbar item behavior with the logged in/out state of the user (using the default "/" home endpoint). If the user is logged out (default state), navbar items "Add New Friends", "Friends", "Profile", "Create Post", "Search posts" and "Logout" should not appear. If the user is logged in, those fields should appear but "Register" and "Login" should not appear. Regardless of state, the name "ByteWalk" should appear in the html response.
+
 ## Team work log 
 |**Date**|**Description**|**Contributors**|**Duration**|
 |:-------:|:----:|:----:|:-----:|
