@@ -117,4 +117,5 @@ A test suite was written in feed/tests.py to ensure expected navbar item behavio
 |17-04-2022|Choose feature|Eric|20m|
 |17-04-2022|Work on Feature|Eric|2h 30m|
 |17-04-2022|Work on Report|Eric|30m|
+|18-04-2022|Write tests and add results to report|Kathryn|30m|
 
