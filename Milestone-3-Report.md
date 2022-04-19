@@ -87,9 +87,16 @@ Once we were able to display the interests, we needed to add a page to add inter
 Finally we need to add the proper view functions to add the interests, show the new interests page and delete the interests. I did this with two separate view functions; one to delete and one to show and add based on the HTTP method. The delete function takes in the name of the interest and deletes the link between the logged in user and the interest. The function to show the new page and add the new interests checks the HTTP method 
 , then adds the new interest or gets their interests and sends then new template with their interests loaded in. 
 
+[Issue](https://github.com/kgabriel113/ByteWalk/issues/32) 
+
+[Pull Request](https://github.com/kgabriel113/ByteWalk/pull/33)
+
 ## Test
 ### Hide Likes Count (Taimur)
 Testing was done manually by checking variables being sent to the HTMLs and seeing if the changes actually took place, as shown in the screenshots above.
+
+### Interests 
+Testing was also done manually by adding interests to various users and checking if they are in the database, then deleting the interests and checking if they were taken out of the database. 
 
 ## Team work log 
 |**Date**|**Description**|**Contributors**|**Duration**|
